@@ -1,0 +1,12 @@
+---
+import personalProjects from '../data/personal-projects.json';
+import PersonalProjectCard from './PersonalProjectCard.astro';
+
+const visibleProjects = personalProjects.filter((project) => project.enabled).sort((a, b) => a.displayOrder - b.displayOrder);
+---
+<section class="section shell" id="personal" aria-labelledby="personal-title">
+  <div class="section-heading reveal"><span class="section-index">07</span><div><p class="kicker" data-i18n data-es="SEÑAL SECUNDARIA / PROYECTOS PERSONALES" data-en="SECONDARY SIGNAL / PERSONAL PROJECTS">SEÑAL SECUNDARIA / PROYECTOS PERSONALES</p><h2 id="personal-title" data-i18n data-es="Proyectos personales y experimentos" data-en="Personal projects & experiments">Proyectos personales y experimentos</h2></div></div>
+  <div class="labs-grid personal-grid">
+    {visibleProjects.map((project) => <PersonalProjectCard project={project} />)}
+  </div>
+</section>

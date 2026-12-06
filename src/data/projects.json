@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "slug": "coamco",
+    "title": { "es": "Coamco", "en": "Coamco" },
+    "shortDescription": {
+      "es": "Landing trabajada junto a una empresa de marketing para potenciar ventas y facilitar el contacto con clientes potenciales.",
+      "en": "Landing page developed with a marketing company to support sales and make it easier for potential customers to get in touch."
+    },
+    "description": {
+      "es": "Sitio comercial con foco en conversión, navegación rápida y presentación visual de maquinaria.",
+      "en": "Commercial website focused on conversion, fast navigation and visual presentation of machinery."
+    },
+    "coverImage": "/images/coamco.webp",
+    "projectUrl": "#",
+    "githubUrl": null,
+    "technologies": ["HTML", "CSS", "JavaScript"],
+    "category": { "es": "Experiencia Web", "en": "Web Experience" },
+    "featured": true,
+    "status": "published",
+    "displayOrder": 1,
+    "createdAt": "2025-01-01"
+  },
+  {
+    "id": 2,
+    "slug": "recital-de-clarinete",
+    "title": { "es": "Recital de Clarinete", "en": "Clarinet Recital" },
+    "shortDescription": {
+      "es": "Experiencia web animada creada para promocionar un recital en la Ciudad de las Artes.",
+      "en": "Animated web experience created to promote a recital at Ciudad de las Artes."
+    },
+    "description": {
+      "es": "Sitio editorial y dinámico con agenda, repertorio y contenido visual para el evento.",
+      "en": "Dynamic editorial website with schedule, repertoire and visual content for the event."
+    },
+    "coverImage": "/images/recital.webp",
+    "projectUrl": "#",
+    "githubUrl": null,
+    "technologies": ["Astro", "JavaScript", "Animation"],
+    "category": { "es": "Sitio Interactivo", "en": "Interactive Website" },
+    "featured": true,
+    "status": "published",
+    "displayOrder": 2,
+    "createdAt": "2025-02-01"
+  },
+  {
+    "id": 3,
+    "slug": "conejos-panama",
+    "title": { "es": "Conejos Panamá", "en": "Conejos Panamá" },
+    "shortDescription": {
+      "es": "Aplicación web para administrar reservas, clientes y reportes de una granja.",
+      "en": "Web application for managing farm reservations, customers and reports."
+    },
+    "description": {
+      "es": "Sistema práctico enfocado en disponibilidad de animales y gestión operativa.",
+      "en": "Practical system focused on animal availability and operational management."
+    },
+    "coverImage": "/images/conejos.webp",
+    "projectUrl": "#",
+    "githubUrl": null,
+    "technologies": ["PHP", "MySQL", "JavaScript"],
+    "category": { "es": "Aplicación Web", "en": "Web Application" },
+    "featured": true,
+    "status": "published",
+    "displayOrder": 3,
+    "createdAt": "2024-08-01"
+  },
+  {
+    "id": 4,
+    "slug": "integration-console",
+    "title": { "es": "Consola de Integraciones", "en": "Integration Console" },
+    "shortDescription": {
+      "es": "Panel conceptual para observar webhooks, estados de APIs y tareas de integración.",
+      "en": "Concept dashboard for observing webhooks, API status and integration jobs."
+    },
+    "description": {
+      "es": "Placeholder para representar trabajo backend e integraciones técnicas.",
+      "en": "Placeholder designed to represent backend work and technical integrations."
+    },
+    "coverImage": null,
+    "projectUrl": "#",
+    "githubUrl": "#",
+    "technologies": ["Laravel", "REST API", "Docker"],
+    "category": { "es": "Backend / API", "en": "Backend / API" },
+    "featured": true,
+    "status": "concept",
+    "displayOrder": 4,
+    "createdAt": "2026-01-01"
+  }
+]

@@ -1,0 +1,56 @@
+---
+import { ArrowUpRight, ArrowRight } from '@lucide/astro';
+import { site } from '../config/site.js';
+---
+<section class="hero shell section" aria-labelledby="hero-title">
+  <div class="hero__copy reveal">
+    <div class="eyebrow"><span class="eyebrow__dot"></span><span data-i18n data-es="PERFIL://DROMEL06" data-en="PROFILE://DROMEL06">PERFIL://DROMEL06</span></div>
+    <p class="hero__hello" data-i18n data-es="Hola, soy" data-en="Hello, I'm">Hola, soy</p>
+    <h1 id="hero-title">Diomedes<span class="accent">.</span></h1>
+    <p class="hero__role"><span data-i18n data-es="Desarrollador de Software" data-en="Software Developer">Desarrollador de Software</span><span class="cursor" aria-hidden="true"></span></p>
+    <p class="hero__intro" data-i18n data-es="Construyo aplicaciones web, APIs, integraciones y experiencias digitales con una mezcla de ingeniería práctica, curiosidad y gusto por experimentar." data-en="I build web applications, APIs, integrations and digital experiences with a mix of practical engineering, curiosity and a taste for experimentation.">Construyo aplicaciones web, APIs, integraciones y experiencias digitales con una mezcla de ingeniería práctica, curiosidad y gusto por experimentar.</p>
+
+    <div class="hero__tags" aria-label="Tecnologías destacadas" data-aria-es="Tecnologías destacadas" data-aria-en="Featured technologies">
+      <span>Laravel</span><span>PHP</span><span>JavaScript</span><span>Python</span><span>APIs</span><span>Docker</span>
+    </div>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#work">
+        <span data-i18n data-es="Ver proyectos" data-en="View projects">Ver proyectos</span>
+        <ArrowUpRight class="button-icon" size={17} strokeWidth={1.9} aria-hidden="true" />
+      </a>
+      <a class="btn btn--ghost" href="#contact">
+        <span data-i18n data-es="Contactarme" data-en="Contact me">Contactarme</span>
+        <ArrowRight class="button-icon" size={17} strokeWidth={1.9} aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="hero__socials">
+      <a href={site.socials.github} target="_blank" rel="noreferrer">GitHub</a><span>•</span>
+      <a href={site.socials.linkedin}>LinkedIn</a><span>•</span>
+      <a href={site.socials.itch}>itch.io</a>
+    </div>
+  </div>
+
+  <div class="hero__visual reveal" data-delay="100">
+    <div class="terminal-chip terminal-chip--left" aria-hidden="true"><small data-i18n data-es="NODO_01" data-en="NODE_01">NODO_01</small><strong>API</strong><span data-i18n data-es="CONECTADA" data-en="CONNECTED">CONECTADA</span></div>
+    <div class="terminal-chip terminal-chip--right" aria-hidden="true"><small data-i18n data-es="VERSIÓN" data-en="BUILD">VERSIÓN</small><strong>v2.6</strong><span data-i18n data-es="ESTABLE" data-en="STABLE">ESTABLE</span></div>
+
+    <div class="robot-frame robot-diagnostics" id="robot-diagnostics">
+      <div class="robot-frame__cross robot-frame__cross--tl"></div>
+      <div class="robot-frame__cross robot-frame__cross--br"></div>
+      <div class="robot-frame__scan"></div>
+      <img src="/images/robot.webp" alt="Robot mecánico de la identidad visual de Dromel Dev" data-alt-es="Robot mecánico de la identidad visual de Dromel Dev" data-alt-en="Mechanical robot from the Dromel Dev visual identity" class="robot" />
+      <button class="robot-hotspot robot-hotspot--head" type="button" data-diag="head" aria-label="Diagnóstico: cabeza" data-aria-es="Diagnóstico: cabeza" data-aria-en="Diagnostic: head"><span>01</span></button>
+      <button class="robot-hotspot robot-hotspot--core" type="button" data-diag="core" aria-label="Diagnóstico: núcleo" data-aria-es="Diagnóstico: núcleo" data-aria-en="Diagnostic: core"><span>02</span></button>
+      <button class="robot-hotspot robot-hotspot--field" type="button" data-diag="field" aria-label="Diagnóstico: campo" data-aria-es="Diagnóstico: campo" data-aria-en="Diagnostic: field"><span>03</span></button>
+      <div class="robot-frame__label" data-i18n data-es="UNIDAD DROMEL / 06" data-en="DROMEL UNIT / 06">UNIDAD DROMEL / 06</div>
+      <div class="robot-readout" id="robot-readout" aria-live="polite"><span data-i18n data-es="DIAGNÓSTICO:// selecciona un nodo" data-en="DIAGNOSTIC:// select a node">DIAGNÓSTICO:// selecciona un nodo</span></div>
+    </div>
+
+    <div class="orbit orbit--1" aria-hidden="true"><i></i></div>
+    <div class="orbit orbit--2" aria-hidden="true"><i></i></div>
+  </div>
+
+  <div class="hero__rail" aria-hidden="true"><span>01</span><b></b><span data-i18n data-es="DESLIZA PARA EXPLORAR" data-en="SCROLL TO EXPLORE">DESLIZA PARA EXPLORAR</span></div>
+</section>

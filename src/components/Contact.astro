@@ -1,0 +1,53 @@
+---
+import { MessageCircle, Camera, Briefcase, Send, ArrowRight } from '@lucide/astro';
+import { site } from '../config/site.js';
+---
+<section class="section shell contact" id="contact" aria-labelledby="contact-title">
+  <div class="contact-panel reveal" id="contact-panel">
+    <div class="contact-radar" aria-hidden="true">
+      <span class="contact-radar__ring r1"></span><span class="contact-radar__ring r2"></span><span class="contact-radar__ring r3"></span><span class="contact-radar__ring r4"></span><span class="contact-radar__ring r5"></span>
+      <i class="contact-radar__core"></i>
+      <i class="contact-radar__orbiter o1"><span class="contact-radar__dot"></span></i>
+      <i class="contact-radar__orbiter o2"><span class="contact-radar__dot"></span></i>
+    </div>
+
+    <div class="contact-panel__code" data-i18n data-es="08 / TRANSMISIÓN" data-en="08 / TRANSMISSION">08 / TRANSMISIÓN</div>
+    <p class="kicker" data-i18n data-es="CANAL ABIERTO" data-en="OPEN CHANNEL">CANAL ABIERTO</p>
+
+    <div id="contact-intro">
+      <h2 id="contact-title" data-i18n data-es="¿Tienes un proyecto en mente?" data-en="Have a project in mind?">¿Tienes un proyecto en mente?</h2>
+      <p data-i18n data-es="Estoy disponible para proyectos, colaboraciones y oportunidades de desarrollo." data-en="I'm available for projects, collaborations and software development opportunities.">Estoy disponible para proyectos, colaboraciones y oportunidades de desarrollo.</p>
+
+      <button class="btn btn--primary" id="contact-open" type="button">
+        <span data-i18n data-es="Iniciar transmisión" data-en="Start transmission">Iniciar transmisión</span>
+        <ArrowRight class="button-icon" size={17} strokeWidth={1.9} aria-hidden="true" />
+      </button>
+
+      <div class="contact-links contact-social-options">
+        <a href={site.socials.whatsapp} target="_blank" rel="noreferrer"><MessageCircle class="link-icon" size={17} strokeWidth={1.8} aria-hidden="true" />WhatsApp</a>
+        <a href={site.socials.instagram}><Camera class="link-icon" size={17} strokeWidth={1.8} aria-hidden="true" />Instagram</a>
+        <a href={site.socials.linkedin}><Briefcase class="link-icon" size={17} strokeWidth={1.8} aria-hidden="true" />LinkedIn</a>
+      </div>
+    </div>
+
+    <form class="transmission-form" id="contact-form" hidden>
+      <div class="transmission-head"><span>TRANSMISIÓN://NUEVO_MENSAJE</span><button type="button" id="contact-close">ESC</button></div>
+      <div class="transmission-grid">
+        <label><span data-i18n data-es="Nombre" data-en="Name">Nombre</span><input name="name" required autocomplete="name" /></label>
+        <label><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+        <label class="full"><span data-i18n data-es="Asunto" data-en="Subject">Asunto</span><input name="subject" required /></label>
+        <label class="full"><span data-i18n data-es="Mensaje" data-en="Message">Mensaje</span><textarea name="message" required rows="5"></textarea></label>
+      </div>
+      <button class="btn btn--primary transmit-btn" id="transmit-btn" type="submit"><span class="transmit-label" data-i18n data-es="Enviar señal" data-en="Send signal">Enviar señal</span><Send class="paper-plane" size={18} strokeWidth={1.8} aria-hidden="true" /></button>
+      <p class="transmission-note" data-i18n data-es="Demo visual: conecta aquí tu endpoint de correo cuando lo lleves a producción." data-en="Visual demo: connect your mail endpoint here for production.">Demo visual: conecta aquí tu endpoint de correo cuando lo lleves a producción.</p>
+    </form>
+
+    <div class="transmission-success" id="contact-success" hidden>
+      <div class="signal-plane"><Send size={27} strokeWidth={1.6} aria-hidden="true" /></div>
+      <p class="kicker">TRANSMISIÓN COMPLETADA</p>
+      <h2 data-i18n data-es="La señal salió del nodo." data-en="The signal left the node.">La señal salió del nodo.</h2>
+      <p data-i18n data-es="Mensaje enviado. Esta demo simula la respuesta correcta del servidor." data-en="Message sent. This demo simulates a successful server response.">Mensaje enviado. Esta demo simula la respuesta correcta del servidor.</p>
+      <button class="btn btn--primary" id="contact-again" type="button" data-i18n data-es="Nueva transmisión" data-en="New transmission">Nueva transmisión</button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,28 @@
+---
+import { Gamepad2, FlaskConical, Boxes, ArrowUpRight, Code2 } from '@lucide/astro';
+
+const { project } = Astro.props;
+const icons = { game: Gamepad2, experiment: FlaskConical, 'side-project': Boxes };
+const Icon = icons[project.type] || Boxes;
+const text = (value) => typeof value === 'string' ? { es: value, en: value } : value;
+const label = text(project.label);
+const title = text(project.title);
+const description = text(project.description);
+const variantClass = project.variant === 'wide' ? 'lab-card--wide' : project.variant === 'orange' ? 'lab-card--orange' : 'lab-card--green';
+---
+<article class:list={['lab-card', variantClass, 'reveal']}>
+  {project.image ? <img src={project.image} alt="Proyecto personal de Dromel Dev" data-alt-es="Proyecto personal de Dromel Dev" data-alt-en="Personal Dromel Dev project" loading="lazy" /> : null}
+  <div>
+    <div class="lab-card__meta"><span data-i18n data-es={label.es} data-en={label.en}>{label.es}</span><b>{project.code}</b></div>
+    {!project.image && <div class="personal-card-icon" aria-hidden="true"><Icon size={28} strokeWidth={1.5} /></div>}
+    <h3 data-i18n data-es={title.es} data-en={title.en}>{title.es}</h3>
+    <p data-i18n data-es={description.es} data-en={description.en}>{description.es}</p>
+    <div class="lab-card__footer">{project.tags.join(' / ')}</div>
+    {(project.url !== '#' || project.githubUrl) && (
+      <div class="contact-links mt-4">
+        {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2"><Code2 size={15} strokeWidth={1.8} aria-hidden="true" /> GitHub</a>}
+        {project.url !== '#' && <a href={project.url} target="_blank" rel="noreferrer" class="inline-flex items-center gap-2"><span data-i18n data-es="Abrir proyecto" data-en="Open project">Abrir proyecto</span><ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" /></a>}
+      </div>
+    )}
+  </div>
+</article>

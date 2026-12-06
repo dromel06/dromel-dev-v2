@@ -1,0 +1,54 @@
+---
+import { ArrowUpRight, Code2 } from '@lucide/astro';
+
+const { project, index = 0 } = Astro.props;
+const text = (value) => typeof value === 'string' ? { es: value, en: value } : value;
+const title = text(project.title);
+const category = text(project.category);
+const shortDescription = text(project.shortDescription);
+const statusEs = project.status === 'published' ? 'PUBLICADO' : project.status === 'draft' ? 'BORRADOR' : 'CONCEPTO';
+const statusEn = project.status === 'published' ? 'PUBLISHED' : project.status === 'draft' ? 'DRAFT' : 'CONCEPT';
+const year = String(project.createdAt || '2026').slice(0, 4);
+---
+<article class:list={['project-card', { 'project-card--featured': index === 0 }, 'reveal']} data-project-scan>
+  <div class="project-card__media">
+    {project.coverImage ? (
+      <img src={project.coverImage} alt={`Vista previa de ${title.es}`} data-alt-es={`Vista previa de ${title.es}`} data-alt-en={`Preview of ${title.en}`} loading="lazy" />
+    ) : (
+      <div class="project-card__placeholder" aria-hidden="true">
+        <span>SIS_{String(project.id).padStart(2, '0')}</span>
+        <Code2 size={46} strokeWidth={1.3} />
+        <small data-i18n data-es="SIN VISUAL / CÓDIGO" data-en="NO VISUAL / CODE BUILD">SIN VISUAL / CÓDIGO</small>
+      </div>
+    )}
+    <span class="project-card__status" data-i18n data-es={statusEs} data-en={statusEn}>{statusEs}</span>
+    <div class="project-scan" aria-hidden="true">
+      <div class="project-scan__grid"></div><div class="project-scan__line"></div>
+      <div class="project-scan__cross project-scan__cross--a">+</div><div class="project-scan__cross project-scan__cross--b">+</div>
+      <div class="project-scan__data">
+        <span>SCAN:// <b data-i18n data-es={category.es} data-en={category.en}>{category.es}</b></span>
+        <span data-i18n data-es="Rol: desarrollo y construcción" data-en="Role: development & build">Rol: desarrollo y construcción</span>
+        <span><b data-i18n data-es={statusEs} data-en={statusEn}>{statusEs}</b> · {year}</span>
+        <span class="project-scan__coords">X:50 Y:50</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="project-card__body">
+    <div class="project-card__meta"><span data-i18n data-es={category.es} data-en={category.en}>{category.es}</span><span>{String(index + 1).padStart(2, '0')}</span></div>
+    <h3 data-i18n data-es={title.es} data-en={title.en}>{title.es}</h3>
+    <p data-i18n data-es={shortDescription.es} data-en={shortDescription.en}>{shortDescription.es}</p>
+    <div class="project-card__tags">{project.technologies.map((technology) => <span>{technology}</span>)}</div>
+    <div class="project-card__actions">
+      <a href={project.projectUrl} class="project-link project-link--primary inline-flex items-center gap-2">
+        <span data-i18n data-es="Ver proyecto" data-en="View project">Ver proyecto</span>
+        <ArrowUpRight size={15} strokeWidth={1.9} aria-hidden="true" />
+      </a>
+      {project.githubUrl && (
+        <a href={project.githubUrl} class="project-link inline-flex items-center gap-2" target={project.githubUrl.startsWith('http') ? '_blank' : undefined} rel={project.githubUrl.startsWith('http') ? 'noreferrer' : undefined}>
+          <Code2 size={15} strokeWidth={1.8} aria-hidden="true" /> GitHub
+        </a>
+      )}
+    </div>
+  </div>
+</article>

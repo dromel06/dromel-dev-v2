@@ -1,0 +1,26 @@
+---
+import { ShieldCheck, Power } from '@lucide/astro';
+---
+<div class="easter-overlay" id="easter-overlay" hidden>
+  <div class="easter-overlay__backdrop" data-easter-close></div>
+  <section class="easter-card" role="dialog" aria-modal="true" aria-labelledby="easter-title">
+    <button class="easter-close" type="button" data-easter-close aria-label="Cerrar" data-aria-es="Cerrar" data-aria-en="Close">ESC</button>
+    <div class="easter-grid">
+      <div class="rank-reactor" aria-hidden="true">
+        <span class="rank-ring rank-ring--1"></span><span class="rank-ring rank-ring--2"></span><span class="rank-ring rank-ring--3"></span>
+        <div class="rank-shield"><ShieldCheck size={46} strokeWidth={1.4} /></div>
+      </div>
+      <div class="easter-copy">
+        <p class="kicker">EASTER_EGG://LOL</p>
+        <h2 id="easter-title" data-i18n data-es="Modo League detectado." data-en="League mode detected.">Modo League detectado.</h2>
+        <div class="rank-readout">
+          <span data-i18n data-es="JUEGO FAVORITO" data-en="FAVORITE GAME">JUEGO FAVORITO</span><strong>LEAGUE OF LEGENDS</strong>
+          <span data-i18n data-es="RANGO ACTUAL" data-en="CURRENT RANK">RANGO ACTUAL</span><strong id="lol-rank">SIN SINCRONIZAR</strong>
+          <span>QUEUE</span><strong>SOLO / DUO</strong>
+        </div>
+        <p class="easter-note" data-i18n data-es="Demo local: el rango queda preparado para conectarlo después a una fuente real o editarlo manualmente en JS." data-en="Local demo: the rank is ready to be connected to a real source later or edited manually in JS.">Demo local: el rango queda preparado para conectarlo después a una fuente real o editarlo manualmente en JS.</p>
+        <div class="easter-actions"><button class="btn btn--ghost" id="easter-disable" type="button"><Power class="button-icon" size={17} strokeWidth={1.8} aria-hidden="true" /><span data-i18n data-es="Apagar Easter Eggs" data-en="Disable Easter Eggs">Apagar Easter Eggs</span></button></div>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+
+const {
+  title = 'Diomedes — Desarrollador de Software | Dromel Dev',
+  description = 'Desarrollador de software enfocado en aplicaciones web, APIs, integraciones, infraestructura cloud, proyectos personales y desarrollo de videojuegos.',
+  canonical = 'https://dromel.dev/',
+  page = 'home'
+} = Astro.props;
+---
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <title>{title}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const stored = localStorage.getItem('dromel-theme');
+          const theme = stored || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.dataset.theme = theme;
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen antialiased" data-page={page}>
+    <a class="skip-link" href="#main" data-i18n data-es="Saltar al contenido" data-en="Skip to content">Saltar al contenido</a>
+
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient__grid"></div>
+      <div class="ambient__noise"></div>
+      <div class="ambient__line ambient__line--a"></div>
+      <div class="ambient__line ambient__line--b"></div>
+    </div>
+
+    <slot />
+
+    <script>
+      import '../scripts/site.js';
+    </script>
+  </body>
+</html>

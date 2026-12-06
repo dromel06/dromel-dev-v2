@@ -1,0 +1,59 @@
+[
+  {
+    "id": 1,
+    "slug": "game-jams",
+    "type": "game",
+    "code": "PLAY",
+    "label": { "es": "GAME JAMS", "en": "GAME JAMS" },
+    "title": { "es": "Juegos y creatividad", "en": "Games & creativity" },
+    "description": {
+      "es": "Prototipos y pequeños juegos donde combino programación, diseño y experimentación.",
+      "en": "Prototypes and small games where I combine programming, design and experimentation."
+    },
+    "tags": ["UNITY", "WEB", "IDEAS"],
+    "image": null,
+    "url": "#",
+    "githubUrl": null,
+    "displayOrder": 1,
+    "enabled": true,
+    "variant": "orange"
+  },
+  {
+    "id": 2,
+    "slug": "experimentos",
+    "type": "experiment",
+    "code": "LAB",
+    "label": { "es": "EXPERIMENTOS", "en": "EXPERIMENTS" },
+    "title": { "es": "Ideas que quiero probar", "en": "Ideas I want to test" },
+    "description": {
+      "es": "Interfaces, automatizaciones y pequeñas pruebas para aprender herramientas nuevas sin complicarlas.",
+      "en": "Interfaces, automations and small tests for learning new tools without overcomplicating them."
+    },
+    "tags": ["WEB", "LINUX", "AUTOMATION"],
+    "image": null,
+    "url": "#",
+    "githubUrl": null,
+    "displayOrder": 2,
+    "enabled": true,
+    "variant": "green"
+  },
+  {
+    "id": 3,
+    "slug": "proyectos-propios",
+    "type": "side-project",
+    "code": "DROMEL06",
+    "label": { "es": "PROYECTOS PROPIOS", "en": "SIDE PROJECTS" },
+    "title": { "es": "Construir por curiosidad.", "en": "Building out of curiosity." },
+    "description": {
+      "es": "Aquí viven proyectos públicos, experimentos y cosas que probablemente no necesitaban existir, pero valía la pena construir.",
+      "en": "Public projects, experiments and things that probably did not need to exist, but were worth building."
+    },
+    "tags": ["GITHUB", "ITCH.IO", "SIDE PROJECTS"],
+    "image": "/images/pumpkin.webp",
+    "url": "#",
+    "githubUrl": "https://github.com/dromel06",
+    "displayOrder": 3,
+    "enabled": true,
+    "variant": "wide"
+  }
+]

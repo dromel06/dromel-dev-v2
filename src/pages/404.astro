@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { Home, Languages, Sun, Moon, Radio, ArrowLeft } from '@lucide/astro';
+---
+<BaseLayout
+  page="404"
+  title="404 — Nave perdida | Dromel Dev"
+  description="La señal se perdió. Regresa al nodo principal de Dromel Dev."
+  canonical="https://dromel.dev/404"
+>
+  <main id="main" class="min-h-screen px-5 py-6 md:px-10 md:py-8">
+    <div class="mx-auto flex min-h-[calc(100vh-3rem)] max-w-[1180px] flex-col">
+      <header class="flex items-center justify-between gap-4 border-b border-[var(--line)] pb-5">
+        <a href="/" class="flex items-center gap-3 font-mono text-xs tracking-[0.14em] text-[var(--text)]">
+          <img src="/images/dromeldev-logo.svg" alt="" class="h-8 w-8" />
+          <span>DROMEL DEV</span>
+        </a>
+
+        <div class="utility-bar" aria-label="Controles del sitio" data-aria-es="Controles del sitio" data-aria-en="Site controls">
+          <button class="language-toggle-one utility-segment" id="language-toggle" type="button" aria-label="Cambiar a inglés" title="Idioma">
+            <Languages class="ui-icon language-toggle-one__icon" size={16} strokeWidth={1.8} aria-hidden="true" />
+            <strong id="language-target">EN</strong>
+          </button>
+          <button class="theme-toggle utility-segment" id="theme-toggle" type="button" aria-label="Cambiar tema" data-aria-es="Cambiar tema" data-aria-en="Toggle theme" title="Tema">
+            <Sun class="theme-icon theme-icon--sun" size={15} strokeWidth={1.7} aria-hidden="true" />
+            <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+            <Moon class="theme-icon theme-icon--moon" size={15} strokeWidth={1.7} aria-hidden="true" />
+          </button>
+        </div>
+      </header>
+
+      <section class="grid flex-1 items-center gap-12 py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
+        <div class="reveal is-visible">
+          <div class="eyebrow"><span class="eyebrow__dot"></span><span>ERROR://404</span></div>
+          <p class="kicker" data-i18n data-es="SEÑAL FUERA DE RUTA" data-en="SIGNAL OFF COURSE">SEÑAL FUERA DE RUTA</p>
+          <h1 class="lost-title" data-i18n data-es="Nave perdida." data-en="Lost ship.">Nave perdida.</h1>
+          <p class="lead max-w-xl" data-i18n data-es="Este nodo no existe o la transmisión cambió de coordenadas. La nave sigue flotando, pero el camino a casa está intacto." data-en="This node does not exist or the transmission changed coordinates. The ship is still drifting, but the route home is intact.">Este nodo no existe o la transmisión cambió de coordenadas. La nave sigue flotando, pero el camino a casa está intacto.</p>
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a class="btn btn--primary" href="/"><Home class="button-icon" size={17} strokeWidth={1.8} aria-hidden="true" /><span data-i18n data-es="Volver al inicio" data-en="Return home">Volver al inicio</span></a>
+            <button class="btn btn--ghost" type="button" onclick="history.back()"><ArrowLeft class="button-icon" size={17} strokeWidth={1.8} aria-hidden="true" /><span data-i18n data-es="Ruta anterior" data-en="Previous route">Ruta anterior</span></button>
+          </div>
+
+          <div class="mt-9 flex items-center gap-3 font-mono text-[11px] tracking-[0.12em] text-[var(--muted)]">
+            <Radio size={15} strokeWidth={1.6} aria-hidden="true" />
+            <span data-i18n data-es="BALIZA ACTIVA · BUSCANDO NODO PRINCIPAL" data-en="BEACON ACTIVE · SEARCHING MAIN NODE">BALIZA ACTIVA · BUSCANDO NODO PRINCIPAL</span>
+          </div>
+        </div>
+
+        <div class="lost-ship-panel reveal is-visible" aria-hidden="true">
+          <div class="lost-space-grid"></div>
+          <span class="lost-orbit lost-orbit--one"></span>
+          <span class="lost-orbit lost-orbit--two"></span>
+          <div class="lost-ship-visual">
+            <img src="/images/lost-ship-placeholder.svg" alt="" />
+          </div>
+          <div class="lost-coordinate lost-coordinate--a">X: -404.06</div>
+          <div class="lost-coordinate lost-coordinate--b">SIGNAL: 12%</div>
+        </div>
+      </section>
+
+      <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)] pt-5 font-mono text-[10px] tracking-[0.1em] text-[var(--muted)]">
+        <span>© 2026 Dromel Dev</span>
+        <span data-i18n data-es="SISTEMA:// RECUPERACIÓN" data-en="SYSTEM:// RECOVERY">SISTEMA:// RECUPERACIÓN</span>
+      </footer>
+    </div>
+  </main>
+</BaseLayout>

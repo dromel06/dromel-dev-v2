@@ -1,0 +1,49 @@
+---
+import { Terminal, Languages, Sun, Moon } from '@lucide/astro';
+import { site } from '../config/site.js';
+---
+<header class="site-header" id="top">
+  <div class="shell header__inner">
+    <a class="brand" href="#top" aria-label="Dromel Dev, inicio" data-aria-es="Dromel Dev, inicio" data-aria-en="Dromel Dev, home">
+      <span class="brand__logo-shell" aria-hidden="true"><img src="/images/dromeldev-logo.svg" alt="" /></span>
+      <span class="brand__text">DROMEL DEV</span>
+      <span class="brand__status" data-i18n data-es="SIS.ON" data-en="SYS.ON">SIS.ON</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal" data-aria-es="Navegación principal" data-aria-en="Main navigation">
+      <a href="#about" data-i18n data-es="Sobre mí" data-en="About">Sobre mí</a>
+      <a href="#stack" data-i18n data-es="Tecnologías" data-en="Stack">Tecnologías</a>
+      <a href="#experience" data-i18n data-es="Experiencia" data-en="Experience">Experiencia</a>
+      <a href="#work" data-i18n data-es="Proyectos" data-en="Work">Proyectos</a>
+      <a href="#personal" data-i18n data-es="Personal" data-en="Personal">Personal</a>
+      <a href="#contact" data-i18n data-es="Contacto" data-en="Contact">Contacto</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="utility-bar" aria-label="Controles del sitio" data-aria-es="Controles del sitio" data-aria-en="Site controls">
+        <button class="command-launch utility-segment" id="command-launch" type="button" aria-label="Abrir paleta de comandos" data-aria-es="Abrir paleta de comandos" data-aria-en="Open command palette" title="/">
+          <Terminal class="ui-icon" size={16} strokeWidth={1.8} aria-hidden="true" />
+          <strong>/</strong>
+        </button>
+        <button class="language-toggle-one utility-segment" id="language-toggle" type="button" aria-label="Cambiar a inglés" title="Idioma">
+          <Languages class="ui-icon language-toggle-one__icon" size={16} strokeWidth={1.8} aria-hidden="true" />
+          <strong id="language-target">EN</strong>
+        </button>
+        <button class="theme-toggle utility-segment" id="theme-toggle" type="button" aria-label="Cambiar tema" data-aria-es="Cambiar tema" data-aria-en="Toggle theme" title="Tema">
+          <Sun class="theme-icon theme-icon--sun" size={15} strokeWidth={1.7} aria-hidden="true" />
+          <span class="theme-switch-track" aria-hidden="true"><span class="theme-switch-thumb"></span></span>
+          <Moon class="theme-icon theme-icon--moon" size={15} strokeWidth={1.7} aria-hidden="true" />
+        </button>
+      </div>
+
+      <div class="header-links" aria-label="Redes sociales" data-aria-es="Redes sociales" data-aria-en="Social links">
+        <a href={site.socials.github} target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+        <a href={site.socials.linkedin} aria-label="LinkedIn">IN</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Abrir navegación" data-aria-es="Abrir navegación" data-aria-en="Open navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

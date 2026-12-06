@@ -1,0 +1,21 @@
+---
+import projects from '../data/projects.json';
+import ProjectCard from './ProjectCard.astro';
+
+const visibleProjects = projects
+  .filter((project) => project.featured && project.status !== 'draft')
+  .sort((a, b) => a.displayOrder - b.displayOrder)
+  .slice(0, 4);
+---
+<section class="section section--work" id="work" aria-labelledby="work-title">
+  <div class="shell">
+    <div class="section-heading reveal">
+      <span class="section-index">06</span>
+      <div><p class="kicker" data-i18n data-es="SELECCIÓN / PROYECTOS" data-en="SELECTED / BUILDS">SELECCIÓN / PROYECTOS</p><h2 id="work-title" data-i18n data-es="Proyectos Destacados" data-en="Featured Work">Proyectos Destacados</h2></div>
+      <p class="section-note" data-i18n data-es="Los proyectos se cargan desde src/data/projects.json." data-en="Projects are loaded from src/data/projects.json.">Los proyectos se cargan desde src/data/projects.json.</p>
+    </div>
+    <div id="featured-projects" class="projects-layout" aria-live="polite">
+      {visibleProjects.map((project, index) => <ProjectCard project={project} index={index} />)}
+    </div>
+  </div>
+</section>

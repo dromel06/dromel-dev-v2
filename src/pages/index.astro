@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import TechStack from '../components/TechStack.astro';
+import Services from '../components/Services.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import PersonalProjects from '../components/PersonalProjects.astro';
+import Contact from '../components/Contact.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import EasterEggOverlay from '../components/EasterEggOverlay.astro';
+import Footer from '../components/Footer.astro';
+---
+<BaseLayout>
+  <Header />
+  <main id="main">
+    <Hero />
+    <About />
+    <TechStack />
+    <Services />
+    <Experience />
+    <Projects />
+    <PersonalProjects />
+    <Contact />
+  </main>
+  <CommandPalette />
+  <EasterEggOverlay />
+  <Footer />
+</BaseLayout>

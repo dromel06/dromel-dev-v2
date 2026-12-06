@@ -1,0 +1,15 @@
+<div class="command-palette" id="command-palette" hidden>
+  <div class="command-palette__backdrop" data-command-close></div>
+  <section class="command-palette__panel" role="dialog" aria-modal="true" aria-labelledby="command-title">
+    <div class="command-palette__head">
+      <div><span class="kicker" data-i18n data-es="NAVEGACIÓN / COMANDO" data-en="NAVIGATION / COMMAND">NAVEGACIÓN / COMANDO</span><h2 id="command-title" data-i18n data-es="¿A dónde vamos?" data-en="Where to?">¿A dónde vamos?</h2></div>
+      <button type="button" class="command-close" data-command-close aria-label="Cerrar paleta" data-aria-es="Cerrar paleta" data-aria-en="Close palette">ESC</button>
+    </div>
+    <label class="command-search">
+      <span aria-hidden="true">&gt;_</span>
+      <input id="command-input" type="text" autocomplete="off" spellcheck="false" placeholder="Escribe proyectos, whatsapp, contacto..." data-placeholder-es="Escribe proyectos, whatsapp, contacto..." data-placeholder-en="Type projects, whatsapp, contact..." aria-label="Buscar comando" data-aria-es="Buscar comando" data-aria-en="Search command" />
+    </label>
+    <div class="command-results" id="command-results" role="listbox" aria-label="Comandos disponibles" data-aria-es="Comandos disponibles" data-aria-en="Available commands"></div>
+    <div class="command-palette__hint"><span>↑↓</span><span data-i18n data-es="navegar" data-en="navigate">navegar</span><span>↵</span><span data-i18n data-es="abrir" data-en="open">abrir</span><span>ESC</span><span data-i18n data-es="cerrar" data-en="close">cerrar</span></div>
+  </section>
+</div>
